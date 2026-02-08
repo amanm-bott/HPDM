@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Proposal 💖</title>
+
+<script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ff4e8a,#ff9ccf);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* teddy background */
+#teddy-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:0.25;
+    pointer-events:none;
+}
+
+/* glow */
+.glow{
+    position:absolute;
+    width:420px;
+    height:420px;
+    background:radial-gradient(circle,#ffffff66,transparent 70%);
+    filter:blur(45px);
+    animation:moveGlow 10s alternate infinite;
+    z-index:0;
+}
+
+@keyframes moveGlow{
+    from{transform:translate(-120px,-60px);}
+    to{transform:translate(160px,90px);}
+}
+
+/* hearts */
+.heart{
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:#fff;
+    transform:rotate(45deg);
+    animation:float 7s linear infinite;
+    opacity:.5;
+    z-index:1;
+}
+.heart:before,.heart:after{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:#fff;
+    border-radius:50%;
+}
+.heart:before{left:-9px;}
+.heart:after{top:-9px;}
+
+@keyframes float{
+    0%{transform:translateY(100vh) rotate(45deg);opacity:0}
+    50%{opacity:.6}
+    100%{transform:translateY(-10vh) rotate(45deg);opacity:0}
+}
+
+/* hide radios */
+input{display:none;}
+
+/* slider */
+.slider{
+    width:820px;
+    max-width:92%;
+    height:460px;
+    border-radius:30px;
+    overflow:hidden;
+    position:relative;
+    z-index:2;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    box-shadow:0 30px 60px rgba(0,0,0,.25),
+               0 0 30px rgba(255,78,138,.4);
+}
+
+/* track */
+.slides{
+    width:400%;
+    height:100%;
+    display:flex;
+    transition:.8s cubic-bezier(.4,0,.2,1);
+}
+
+/* slide */
+.slide{
+    width:25%;
+    height:100%;
+    display:flex;
+}
+
+/* left panel */
+.left{
+    flex:1;
+    background:linear-gradient(135deg,#ff4e8a,#ff77b7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.left h1{font-size:38px;line-height:1.3;}
+
+/* right panel */
+.right{
+    flex:1.1;
+    padding:40px 35px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.right h2{
+    color:#ff4e8a;
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.right p{
+    font-size:18px;
+    color:#444;
+    line-height:1.7;
+}
+
+.name{
+    margin-top:18px;
+    font-weight:600;
+    color:#ff4e8a;
+}
+
+/* buttons */
+.btns{margin-top:25px;}
+
+.btns label{
+    cursor:pointer;
+    padding:12px 30px;
+    border-radius:30px;
+    font-weight:600;
+    margin-right:12px;
+    display:inline-block;
+    transition:.3s;
+}
+
+.next,
+.yes,
+.replay{
+    background:#ff4e8a;
+    color:white;
+    box-shadow:0 10px 20px rgba(255,78,138,.45);
+}
+
+.next:hover,
+.yes:hover,
+.replay:hover{
+    transform:translateY(-2px) scale(1.03);
+    background:#ff2e74;
+}
+
+/* slide colors */
+.slide2 .left{background:linear-gradient(135deg,#ff6fa7,#ff9bc9);}
+.slide3 .left{background:linear-gradient(135deg,#ff5d9a,#ffb0d6);}
+.slide4 .left{background:linear-gradient(135deg,#ff7db5,#ffc2de);}
+
+/* switching */
+#s1:checked ~ .slider .slides{transform:translateX(0%);}
+#s2:checked ~ .slider .slides{transform:translateX(-25%);}
+#s3:checked ~ .slider .slides{transform:translateX(-50%);}
+#s4:checked ~ .slider .slides{transform:translateX(-75%);}
+
+/* roses only for last slide */
+.roses{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    display:none;
+    z-index:3;
+}
+
+#s4:checked ~ .roses{display:block;}
+
+.rose{
+    position:absolute;
+    top:-40px;
+    font-size:28px;
+    animation:roseFall 6s linear infinite;
+    opacity:.9;
+}
+
+@keyframes roseFall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* responsive */
+@media(max-width:700px){
+    .slide{flex-direction:column;}
+    .slider{height:auto;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- radios -->
+<input type="radio" name="slide" id="s1" checked>
+<input type="radio" name="slide" id="s2">
+<input type="radio" name="slide" id="s3">
+<input type="radio" name="slide" id="s4">
+
+<div id="teddy-bg"></div>
+<div class="glow"></div>
+
+<!-- hearts -->
+<div class="heart" style="left:8%;animation-delay:0s"></div>
+<div class="heart" style="left:18%;animation-delay:2s"></div>
+<div class="heart" style="left:32%;animation-delay:4s"></div>
+<div class="heart" style="left:48%;animation-delay:1s"></div>
+<div class="heart" style="left:65%;animation-delay:3s"></div>
+<div class="heart" style="left:80%;animation-delay:5s"></div>
+
+<!-- roses (last slide only) -->
+<div class="roses">
+    <div class="rose" style="left:5%;animation-delay:0s">🌹</div>
+    <div class="rose" style="left:15%;animation-delay:1s">🌹</div>
+    <div class="rose" style="left:25%;animation-delay:2s">🌹</div>
+    <div class="rose" style="left:35%;animation-delay:3s">🌹</div>
+    <div class="rose" style="left:50%;animation-delay:1.5s">🌹</div>
+    <div class="rose" style="left:65%;animation-delay:.5s">🌹</div>
+    <div class="rose" style="left:75%;animation-delay:2.5s">🌹</div>
+    <div class="rose" style="left:90%;animation-delay:1.2s">🌹</div>
+</div>
+
+<div class="slider">
+<div class="slides">
+
+<!-- Slide 1 -->
+<div class="slide slide1">
+<div class="left"><h1>Happy<br>Propose Day ❤️</h1></div>
+<div class="right">
+<h2>To My Beautiful Girl 💖</h2>
+<p>You came into my life like a beautiful surprise.
+Every smile of yours makes my world brighter.</p>
+<p class="name">Let me tell you something special…</p>
+<div class="btns">
+<label for="s2" class="next">Continue ➜</label>
+</div>
+</div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide slide2">
+<div class="left"><h1>My Feelings<br>For You 💗</h1></div>
+<div class="right">
+<h2>You Mean Everything</h2>
+<p>I promise to stand beside you in every situation,
+to laugh with you in happiness and hold your hand in difficult times.</p>
+<p class="name">There is one question I want to ask…</p>
+<div class="btns">
+<label for="s3" class="next">Continue ➜</label>
+</div>
+</div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide slide3">
+<div class="left"><h1>Will You<br>Be Mine? 💍</h1></div>
+<div class="right">
+<h2>My Final Question ❤️</h2>
+<p>I don’t want a perfect story.
+I only want you in every chapter of my life.</p>
+<p class="name">Will you be my forever? 💕</p>
+<div class="btns">
+<label for="s4" class="yes">Yes, I will ❤️</label>
+</div>
+</div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide slide4">
+<div class="left"><h1>She Said<br>YES ❤️</h1></div>
+<div class="right">
+<h2>My Heart Is Yours 💞</h2>
+<p>Thank you for choosing me.
+I promise to love you more with every sunrise and sunset.</p>
+<p class="name">Our forever starts today 💍✨</p>
+
+<div class="btns">
+<label for="s1" class="replay">Replay our story 💞</label>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+lottie.loadAnimation({
+  container: document.getElementById("teddy-bg"),
+  renderer: "svg",
+  loop: true,
+  autoplay: true,
+  path: "https://assets7.lottiefiles.com/packages/lf20_touohxv0.json"
+});
+</script>
+
+</body>
+</html>
